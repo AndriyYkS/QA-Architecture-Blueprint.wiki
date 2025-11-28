@@ -1,92 +1,117 @@
 # QA Process – SimpleShop
 
-This document describes the **QA process** used in the SimpleShop blueprint and can be adapted for real projects.
+## 1. Purpose
 
-## 1. SDLC & QA Involvement
+This document explains **how QA integrates into SDLC and STLC**, how testing phases work, and how artefacts move across the development lifecycle.
 
-We assume an Agile / Scrum-like process:
+It should be read with:
 
-- QA is involved **from the refinement phase** (shift-left).
-- Each user story has:
-  - clear acceptance criteria,
-  - identified risks,
-  - defined test approach (manual/automation).
-
----
-
-## 2. Workflow Overview
-
-1. **Requirement / User Story Refinement**
-   - QA participates in discussions.
-   - Risks are identified and added to the risk matrix.
-   - High-level test scenarios are drafted.
-
-2. **Design & Implementation**
-   - Developers implement features + unit tests.
-   - QA prepares or updates:
-     - test cases,
-     - exploratory charters,
-     - automation backlog items.
-
-3. **Testing**
-   - Manual testing:
-     - checks new functionality,
-     - performs exploratory testing.
-   - Automation:
-     - new tests are added to the framework,
-     - existing tests are updated.
-
-4. **CI/CD Execution**
-   - On each PR: smoke tests.
-   - Nightly: regression suites.
-
-5. **Release Decision**
-   - Based on test results, risk assessment, and quality gates.
-
-6. **Feedback & Improvement**
-   - Regular reviews of test failures, flaky tests, and coverage.
-   - Process and test architecture improvements.
+- Test Strategy,
+- Collaboration & Shift-Left,
+- Test Architecture,
+- Risk Matrix,
+- Quality Gates.
 
 ---
 
-## 3. Defect Lifecycle
+## 2. SDLC Overview
 
-Typical defect states:
+The SimpleShop process assumes an Agile SDLC:
 
-1. New
-2. Triaged
-3. In Progress
-4. Resolved
-5. Verified
-6. Closed
-7. Reopened (if applicable)
+1. Discovery  
+2. Backlog Refinement  
+3. Sprint Planning  
+4. Design & Implementation  
+5. Testing (manual + automation + CI)  
+6. Release  
+7. Retrospective & continuous improvement
 
-Critical/high defects in core flows (login, checkout, cart) **block releases** unless explicitly accepted as risk.
-
----
-
-## 4. Collaboration
-
-- QA collaborates closely with:
-  - Developers (for testability, unit tests, and quick fixes)
-  - Product Owners (for risk and priority decisions)
-  - DevOps (for CI/CD and environments)
-
-- Code and test changes follow the same **pull request** workflow with code reviews.
+QA participates from **stage 1** (shift-left).
 
 ---
 
-## 5. Documentation Expectations
+## 3. STLC Phases
 
-- Test strategy and architecture documents are kept in `docs/`.
-- Manual test artefacts are in `manual/`.
-- Automation documentation is in `automation/docs/`.
-- All documents are version-controlled and updated as part of regular work, not “after the fact”。
+### 3.1 Test Planning
+- Define risks  
+- Define test approach  
+- Define acceptance criteria quality  
+- Identify automation candidates  
+
+Outputs:
+- Updated Risk Matrix  
+- Update Strategy if needed
 
 ---
 
-## 6. Continuous Improvement
+### 3.2 Test Design
+- Write test cases  
+- Create exploratory charters  
+- Update traceability  
+- Define regression scope  
 
-- Regular **retrospectives** include a QA/test architecture topic.
-- Improvement ideas are added to a **QA/Automation backlog**.
-- Technical debt in tests (flaky tests, poor patterns) is tracked and systematically reduced.
+Outputs:
+- `/manual/*`
+
+---
+
+### 3.3 Test Environment Preparation
+- Prepare QA env  
+- Prepare test accounts  
+- Prepare test data  
+
+Outputs:
+- config updates  
+- environment readiness checklist  
+
+---
+
+### 3.4 Test Execution
+- Manual execution  
+- Exploratory sessions  
+- Automated UI/API runs  
+- CI pipelines  
+
+Outputs:
+- defects  
+- execution reports  
+
+---
+
+### 3.5 Defect Management
+- Logging  
+- Triage with PO/Dev  
+- Linking tests to defects  
+- Prioritisation via risk  
+
+Outputs:
+- updated defect states  
+- new automation candidates  
+
+---
+
+### 3.6 Test Closure
+- coverage report  
+- metrics summary  
+- regression results  
+- release readiness  
+
+Outputs:
+- contribution to Quality Gates  
+- improvements for next sprint  
+
+---
+
+## 4. Collaboration Model
+
+Outlined fully in **Collaboration & Shift-Left**, including:
+
+- 3 Amigos,
+- design reviews,
+- bug triage,
+- release GO/NO-GO.
+
+---
+
+## 5. Artefact Flow
+
