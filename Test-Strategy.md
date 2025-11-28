@@ -1,176 +1,141 @@
 # Test Strategy – SimpleShop
 
-## 1. Purpose and Scope
+## 1. Purpose
 
-This document defines the **overall test strategy** for the SimpleShop product and acts as a **template** that can be reused and adapted for real projects.
+This document defines the **overall test strategy** for SimpleShop and serves as a reusable template for other products.
 
-Goals:
+It explains:
 
-- Ensure a **systematic, risk-based approach** to testing.
-- Combine **manual and automated** testing to achieve efficient coverage.
-- Integrate tests into the **CI/CD pipeline** with clear quality gates.
-- Provide a **reusable reference** for future projects or consulting.
-
-In scope:
-
-- Web application frontend (SimpleShop Web)
-- Backend APIs (Auth, Product Catalog, Cart, Checkout)
-
-Out of scope (for this blueprint):
-
-- Native mobile applications
-- Performance and security testing in depth (only outlined at high level)
+- what we test and why,
+- how quality risks shape test coverage,
+- how manual and automated testing work together,
+- how testing integrates into SDLC & CI/CD.
 
 ---
 
 ## 2. Product Overview
 
-SimpleShop is a fictional e-commerce web application that allows users to:
+SimpleShop is a fictional e-commerce application with:
 
-- Register and log in
-- Browse products
-- Add items to a shopping cart
-- Complete a checkout flow
-- View order history and profile details
+- user authentication,
+- product browsing,
+- cart and checkout flow,
+- order history and profile pages.
 
-The domain is intentionally generic to make this strategy reusable.
-
----
-
-## 3. Quality Risks and Objectives
-
-### 3.1 Key Risks
-
-- Users cannot log in or register successfully.
-- Products are not displayed correctly or with incorrect prices.
-- Cart or checkout flow breaks, causing **lost orders**.
-- APIs fail or return inconsistent data between UI and backend.
-- Regressions appear frequently after deployments due to **insufficient automation**.
-
-### 3.2 Quality Objectives
-
-- Critical business flows (login, browse, add to cart, checkout) are **stable and reliable**.
-- High-risk areas are **covered by automated regression tests**.
-- Fast feedback on each commit via **smoke tests in CI**.
-- Clear, actionable **reporting** (who broke what, where, and how).
+The domain is intentionally simple and familiar, so the strategy can be applied to real projects.
 
 ---
 
-## 4. Test Levels and Types
+## 3. Testing Goals
 
-### 4.1 Test Levels
+The key testing goals:
 
-- **Unit tests** – implemented by the development team (not in this repo).
-- **Component / API tests** – focus on API endpoints and business logic.
-- **UI tests** – cover end-to-end user workflows.
-- **End-to-end integration tests** – cross-service scenarios (conceptually included).
-
-### 4.2 Test Types
-
-- Functional:
-  - Smoke tests
-  - Regression tests
-  - Exploratory testing
-- Non-functional (outlined):
-  - Basic performance / response time checks
-  - Basic security checks (authentication/authorization flows)
-- Acceptance:
-  - “Go/No-Go” criteria for releases
-  - UAT (simulated in this blueprint)
+- Ensure **reliable core flows** (login → product → cart → checkout).
+- Detect issues **early** (shift-left).
+- Use automation where it delivers the **most value**.
+- Provide fast, actionable feedback through **CI/CD**.
+- Maintain sustainable, measurable **test health**.
 
 ---
 
-## 5. Test Approach
+## 4. Test Levels
 
-### 5.1 Manual Testing Approach
-
-- Use **risk-based testing** to select manual test depth.
-- Design **exploratory charters** for complex flows (e.g. checkout edge cases).
-- Maintain a **regression checklist** focused on business-critical features.
-
-Details and templates are in `/manual`.
-
-### 5.2 Test Automation Approach
-
-- Use a **layered automation framework** in C#:
-  - `Core` (config, drivers, logging, utilities)
-  - `API` (typed clients + models)
-  - `UI` (Page Object Model)
-  - `Tests` (business-readable test suites)
-
-- Focus automation on:
-  - Happy-path + core negative-path scenarios.
-  - High-risk and high-usage flows.
-  - Stable parts of the UI and API (low churn).
-
-Details in `docs/test-architecture.md` and `automation/`.
+- **Unit tests** – owned by developers (not part of this repo).
+- **Component/API tests**
+- **UI tests**
+- **End-to-end flow tests**
+- **Manual exploratory testing**
 
 ---
 
-## 6. Environments and Test Data
+## 5. Test Types
 
-### 6.1 Environments
-
-For this blueprint we assume:
-
-- `dev` – internal development environment
-- `qa` – main testing environment (used by this repo)
-- `prod` – production (conceptual)
-
-Tests are primarily executed on `qa`, with smoke/regression.
-
-### 6.2 Test Data Strategy
-
-- Use **static test data** for deterministic regression tests where possible.
-- Use **data generation helpers** for scenarios requiring unique data.
-- For UI tests, prefer using API calls or DB scripts to **prepare preconditions**.
+- **Functional**
+  - smoke,
+  - regression,
+  - exploratory.
+- **Non-functional** (lightweight in this blueprint)
+  - performance indicators,
+  - basic security checks.
+- **Acceptance testing**
+  - verifying release readiness.
 
 ---
 
-## 7. Entry and Exit Criteria
+## 6. Risk-Based Testing
 
-### 7.1 Entry Criteria
+Testing priorities come from the **Risk Matrix**:
 
-- Deployment to QA is completed successfully.
-- Required test environments are up and accessible.
-- Critical blockers from previous runs are resolved or accepted.
+- R1 – critical failure of login
+- R3 – cart inconsistency
+- R4 – checkout/order failures  
+(Full table in *Risk Matrix* page)
 
-### 7.2 Exit Criteria
+Automation focuses on flows with:
 
-- All **smoke tests** passing for the target build.
-- No open **critical or high-severity defects** for the release scope.
-- Regression suite executed with agreed **pass rate**.
-- Automation and quality metrics within acceptable thresholds (see `metrics/`).
-
----
-
-## 8. Metrics and Reporting
-
-Core metrics:
-
-- **Automation coverage** (UI + API) of critical flows.
-- **Flakiness rate** (percentage of unstable tests).
-- **MTTR** – mean time to repair failing automation.
-- **Execution time** for smoke and regression suites.
-
-Detailed definitions and templates in `metrics/test-health-dashboard.md`.
+- high business impact,
+- high failure likelihood,
+- stable architecture.
 
 ---
 
-## 9. Tools and Technologies
+## 7. Manual Testing Approach
 
-- Language: C# / .NET
-- UI automation: Selenium or Playwright (pluggable)
-- API automation: HttpClient / RestSharp
-- Test runner: NUnit (or similar)
-- Reporting: Allure (example)
-- CI/CD: Azure DevOps / GitHub Actions (examples in `/ci-cd`)
+Manual testing includes:
+
+- detailed test cases for high-risk flows,
+- exploratory charters for complex or evolving features,
+- a curated regression checklist.
+
+Artefacts live in `/manual/`.
 
 ---
 
-## 10. Maintenance and Governance
+## 8. Automation Approach
 
-- Test suites and frameworks are version-controlled in Git.
-- Changes to test architecture are reviewed via **pull requests**.
-- Test ownership is shared between **QA and development teams**.
-- Regular **test suite health reviews** (e.g. monthly) to remove flaky or low-value tests.
+Automation is implemented in C#/.NET and covers:
+
+- core smoke flows,
+- critical path regression (UI + API),
+- API validation for stable backend behaviour.
+
+Framework described in **Automation Architecture**.
+
+---
+
+## 9. Test Environment Strategy
+
+- Dedicated `QA` environment for testing.
+- Consistent test accounts.
+- Mix of **static** and **generated** test data.
+
+Automation config is environment-aware.
+
+---
+
+## 10. Success Metrics
+
+Refer to **Metrics & Test Health** for definitions:
+
+- automation coverage,
+- flakiness rate,
+- MTTR for tests,
+- execution time trends,
+- regression stability.
+
+---
+
+## 11. Traceability
+
+Requirements → Risks → Manual tests → Automated tests are linked in **Traceability Matrix**.
+
+---
+
+## 12. Continuous Improvement
+
+The Test Strategy is updated based on:
+
+- risk changes,
+- architecture changes,
+- retrospective findings,
+- metrics trends.
