@@ -2,150 +2,136 @@
 
 ## 1. Purpose
 
-This document describes the **overall test architecture** for SimpleShop:
+This document describes the **test architecture** for SimpleShop:
 
-- how manual and automated tests are organised,
-- how different layers of testing interact,
-- how tests integrate with CI/CD and quality gates.
+- how manual + automated testing layers work together,
+- how testing integrates with CI/CD,
+- how responsibilities are separated across framework components.
 
-It also acts as a **template** that can be adapted for other products.
+It is designed as a **reference architecture** for modern web products.
 
 ---
 
 ## 2. High-Level QA Architecture
 
-At a high level, the QA architecture consists of:
+The architecture includes:
 
-- **Manual testing artefacts** (test cases, checklists, exploratory charters)
-- **Automated test framework** (UI + API)
-- **CI/CD pipelines** that orchestrate test runs
-- **Metrics & reporting** to track quality over time
+- manual test design,
+- automated UI + API tests,
+- structured C# automation framework,
+- CI/CD pipelines,
+- quality gates,
+- metrics and reporting,
+- STLC integrated into SDLC.
 
-See `/docs/diagrams/qa-architecture.drawio` for a visual overview (to be added).
-
----
-
-## 3. Test Pyramid
-
-We follow a **modified test pyramid**:
-
-- Unit tests – base (owned by dev team, not part of this repo)
-- API tests – main automation layer
-- UI tests – thin, focused on critical flows
-- Manual exploratory testing – complements automation
-
-Diagram: `/docs/diagrams/test-pyramid.png`.
+Diagram shown in **Architecture Diagrams**.
 
 ---
 
-## 4. Manual Test Architecture
+## 3. Manual Test Architecture
 
-Manual artefacts are structured under `/manual`:
+Manual artefacts are organised into:
 
-- `test-cases/` – detailed test cases for high-risk areas (login, checkout, critical flows).
-- `exploratory/` – charters describing **goals, scope, and risks** for exploratory sessions.
-- `traceability/` – mapping between requirements, risks, and test coverage.
+- **test cases** (critical flows),
+- **exploratory charters** (complex flows),
+- **regression checklist**,
+- **traceability matrix**.
 
 Principles:
-
-- Use **risk and business impact** to decide where to go deep with manual test design.
-- Use **checklists and charters** instead of over-detailed test cases for low-risk areas.
-- Keep manual artefacts **lightweight but explicit**.
-
----
-
-## 5. Automation Framework Architecture
-
-Automation code lives under `/automation/src` and is split into four logical projects:
-
-1. **SimpleShop.Automation.Core**
-   - Configuration management
-   - WebDriver factory / Playwright drivers
-   - Logging & reporting integration
-   - Helper utilities (waiting, retries, assertions)
-
-2. **SimpleShop.Automation.API**
-   - HTTP clients for Auth, Product, Cart, Checkout APIs
-   - Request/response models
-   - Common API helpers (status checks, schema validation)
-
-3. **SimpleShop.Automation.UI**
-   - Page Object Model for key pages (Login, Products, Cart, Checkout, Profile)
-   - Reusable components (header, footer, cart widget)
-   - UI interactions abstracted from tests
-
-4. **SimpleShop.Automation.Tests**
-   - Test suites:
-     - `UI/Smoke`
-     - `UI/Regression`
-     - `API/Smoke`
-     - `API/Regression`
-   - Test data builders
-   - Tags/categories for CI selection
+- lightweight but explicit,
+- risk-driven depth,
+- aligned with automation scope.
 
 ---
 
-## 6. Environments & Configuration
+## 4. Automation Architecture (High-Level)
 
-Configuration is centralised in **Core**:
+Automation consists of 4 logical modules:
 
-- `appsettings.json` – base config
-- `appsettings.qa.json` – environment-specific overrides
+- **Core**
+  - configuration,
+  - driver setup,
+  - logging,
+  - helpers.
+- **API**
+  - typed clients,
+  - models,
+  - helper utilities.
+- **UI**
+  - Page Object Model,
+  - components,
+  - controls abstraction.
+- **Tests**
+  - smoke,
+  - regression,
+  - UI/API separation,
+  - tagging & categorisation.
 
-Typical settings:
-
-- Base URLs for UI and API
-- Browser / execution mode (headless/non-headless)
-- Default timeouts
-- Reporting options
-
-The automation framework reads configuration once at startup and exposes strongly-typed settings objects.
-
----
-
-## 7. CI/CD Integration
-
-CI/CD configuration lives in `/ci-cd`:
-
-- `azure-pipelines-smoke.yml` – runs smoke tests on each pull request.
-- `azure-pipelines-regression.yml` – runs extended suites (e.g. nightly).
-- `github-actions-ci.yml` – GitHub Actions alternative.
-
-Pipelines:
-
-- checkout code
-- restore/build solution
-- run tests by category (`Smoke`, `Regression`, etc.)
-- publish reports (e.g. Allure, HTML summary)
-- apply **quality gates**:
-  - all smoke tests must pass
-  - no critical test failures allowed
-  - flakiness threshold not exceeded (conceptually tracked via metrics)
+Detailed description in **Automation Architecture** page.
 
 ---
 
-## 8. Metrics and Observability
+## 5. Test Layers
 
-The test architecture includes hooks for:
+- **API tests**
+  - fast,
+  - reliable,
+  - business logic validation.
+- **UI tests**
+  - validate user journeys,
+  - thin E2E layer.
+- **Integration**
+  - cross-module flows.
 
-- **Test result reporting** (e.g. Allure, NUnit XML)
-- **Metrics extraction** (pass/fail trends, flakiness)
-- Potential integration with dashboards (Grafana, Azure Boards, etc.)
-
-Metrics are further defined in `/metrics/test-health-dashboard.md`.
+UI tests rely on API tests for backend consistency.
 
 ---
 
-## 9. Extensibility and Reuse
+## 6. CI/CD Integration
 
-This blueprint is designed to be:
+Tests run through dedicated pipelines:
 
-- **Technology-agnostic on the conceptual level** – same structure can be used with Java/JS/Python frameworks.
-- **Product-agnostic** – SimpleShop is just an example domain.
-- **Scalable** – additional modules (e.g. mobile, performance tests) can be added without changing the core structure.
+- PR smoke pipeline
+- Nightly regression
+- Release candidate pipeline
 
-To adapt this to a real project:
+Tests are filtered via categories (“Smoke”, “Regression”, etc.).
 
-- Replace SimpleShop domain with the actual product.
-- Keep the same document and code structure.
-- Adjust test strategy, risk matrix, and quality gates to your context.
+Pipelines enforce **Quality Gates**.
+
+---
+
+## 7. Reporting & Observability
+
+Automation uses:
+
+- structured logs,
+- screenshots & attachments,
+- XML/Allure-style reports,
+- metrics for:
+  - flakiness,
+  - execution time,
+  - stability.
+
+---
+
+## 8. Extensibility
+
+The architecture supports:
+
+- new modules/features,
+- new environments,
+- replacing Selenium with Playwright,
+- new test types (mobile, API contract, performance).
+
+---
+
+## 9. Relationship to Other Blueprint Pages
+
+- Strategy → defines what and why
+- Architecture → defines how  
+- QA Process → defines workflow  
+- Collaboration & Shift-Left → defines team structure  
+- SDLC/STLC → defines lifecycle  
+- Quality Gates → defines release criteria  
+- Metrics → defines health indicators
