@@ -1,32 +1,49 @@
 # Test Strategy – SimpleShop
 
-## 1. Purpose
+## 1. Purpose & Scope
 
-This document defines the **overall test strategy** for SimpleShop and serves as a reusable template for other products.
+This document serves as the Master Test Plan and single source of truth for the Quality Assurance strategy of the SimpleShop platform.
 
-It explains:
+The primary objective is to:
 
-- what we test and why,
-- how quality risks shape test coverage,
-- how manual and automated testing work together,
-- how testing integrates into SDLC & CI/CD.
+* Define the scope of testing (what is and isn't tested).
+* Establish the quality standards and gates for delivery.
+* Align testing activities with business risks and priorities.
+* Outline the integration of manual and automated efforts within the SDLC.
 
----
-
-## 2. Product Overview
-
-SimpleShop is a fictional e-commerce application with:
-
-- user authentication,
-- product browsing,
-- cart and checkout flow,
-- order history and profile pages.
-
-The domain is intentionally simple and familiar, so the strategy can be applied to real projects.
+This strategy is a living document, evolved through continuous feedback loops from Retrospectives and Production Metrics.
 
 ---
 
-## 3. Testing Goals
+## 2. Product Overview (System Under Test)
+
+SimpleShop is a reference E-commerce application designed to simulate real-world business flows.
+
+Core Domains:
+
+* Identity: User Registration, Authentication (SSO), Profile Management.
+* Catalog: Product listing, Search, Filtering, Product Details (PDP).
+* Sales: Shopping Cart management, Checkout flow, Payment simulation. 
+* History: Order placement and history tracking.
+
+Target Audience: General public (B2C). Key Quality Attribute: High reliability of the Checkout flow is the critical success factor.
+
+---
+
+## 3. Strategic Testing Goals
+
+Our testing approach is driven by value and risk mitigation.
+
+
+Goal | Description | Metric
+--   | --          | --
+Protect Revenue | Ensure 100% reliability of the "Checkout" and "Payment" flows. | Critical Bug Rate in Prod = 0
+Shift-Left | Detect logic and requirement defects before code is committed. | Defect Removal Efficiency (DRE)
+Accelerate Feedback | Provide developers with automated feedback in <15 mins. | CI Pipeline Duration
+Maximize ROI | Automate stable, high-value regression scenarios; use manual testing for exploration. | Automation Coverage %
+
+***
+
 
 The key testing goals:
 
@@ -38,104 +55,110 @@ The key testing goals:
 
 ---
 
-## 4. Test Levels
+## 4. The Testing Pyramid & Levels
 
-- **Unit tests** – owned by developers (not part of this repo).
-- **Component/API tests**
-- **UI tests**
-- **End-to-end flow tests**
-- **Manual exploratory testing**
+We adhere to the Test Pyramid principle to ensure a fast, stable, and maintainable suite.
 
----
-
-## 5. Test Types
-
-- **Functional**
-  - smoke,
-  - regression,
-  - exploratory.
-- **Non-functional** (lightweight in this blueprint)
-  - performance indicators,
-  - basic security checks.
-- **Acceptance testing**
-  - verifying release readiness.
+* Unit Tests (L1): (Dev Owned) Isolated tests for individual functions/classes. Target: ~70% of total test volume.
+* Integration/API Tests (L2): (QA/Dev Shared) Testing business logic via REST API endpoints without UI. Target: ~20% coverage.
+* E2E/UI Tests (L3): (QA Owned) Simulating real user journeys via the browser. Target: ~10% (Critical paths only).
+* Exploratory Testing: (QA Owned) Manual sessions focusing on edge cases, UX, and complex destructive testing.
 
 ---
 
-## 6. Risk-Based Testing
+## 5. Risk-Based Testing Approach
 
-Testing priorities come from the **Risk Matrix**:
+We do not test everything equally. Testing depth is determined by the Risk Matrix (Impact vs. Probability).
 
-- R1 – critical failure of login
-- R3 – cart inconsistency
-- R4 – checkout/order failures  
-(Full table in *Risk Matrix* page)
+* R1 (Critical): Blocks revenue or data integrity (e.g., Login, Payment).
+* * Strategy: 100% Automated coverage (UI + API), run on every PR.
+* R2 (High): Major functionality (e.g., Add to Cart, Search).
+* * Strategy: Automated API coverage, Smoke UI tests.
+* R3 (Medium): Minor UI glitches, non-blocking issues (e.g., Styling, Sorting).
+* * Strategy: Manual regression, opportunistic automation.
+* R4 (Low): Rare edge cases.
+* * Strategy: Manual exploratory testing only.
 
-Automation focuses on flows with:
-
-- high business impact,
-- high failure likelihood,
-- stable architecture.
-
----
-
-## 7. Manual Testing Approach
-
-Manual testing includes:
-
-- detailed test cases for high-risk flows,
-- exploratory charters for complex or evolving features,
-- a curated regression checklist.
-
-Artefacts live in `/manual/`.
+(Detailed mapping available in the [Risk Matrix](https://www.google.com/search?q=./Risk-Matrix) page).
 
 ---
 
-## 8. Automation Approach
+## 6 Test Types & Techniques
 
-Automation is implemented in C#/.NET and covers:
+Functional Testing
+* Smoke Testing: A subset of 10-15 critical tests ensuring the build is stable. Gated in CI.
+* Regression Testing: Full suite verifying that new changes haven't broken existing functionality.
+* Sanity Testing: Focused testing of a specific fixed bug or new feature.
 
-- core smoke flows,
-- critical path regression (UI + API),
-- API validation for stable backend behaviour.
-
-Framework described in **Automation Architecture**.
-
----
-
-## 9. Test Environment Strategy
-
-- Dedicated `QA` environment for testing.
-- Consistent test accounts.
-- Mix of **static** and **generated** test data.
-
-Automation config is environment-aware.
+Non-Functional Testing (NFT)
+* Performance: Basic load testing on API endpoints (Response time baselines).
+* Security: Basic vulnerability scans (OWASP Top 10 sanity checks).
+* Accessibility: Automated axe-core scans for WCAG compliance.
 
 ---
 
-## 10. Success Metrics
+## 7. Manual vs. Automation Split
 
-Refer to **Metrics & Test Health** for definitions:
 
-- automation coverage,
-- flakiness rate,
-- MTTR for tests,
-- execution time trends,
-- regression stability.
+Manual Testing Focus | Automation Focus
+--                   | --
+Exploratory: Unscripted discovery of unknowns. | Regression: Repetitive, stable scenarios.
+Usability (UX): "Look and feel" verification. | Smoke: Build verification.
+One-time Checks: Non-reproducible edge cases. | Data Setup: Creating preconditions for testing.
+Visuals: Complex layout verification (unless utilizing Visual Regression tools). | API Logic: Backend validation.
+
+Artifacts for manual testing are stored in the /manual/test-plans directory.
 
 ---
 
-## 11. Traceability
+## 8. Automation Architecture Overview
 
-Requirements → Risks → Manual tests → Automated tests are linked in **Traceability Matrix**.
+The automation framework is built for scalability and ease of use.
+
+* Language: Python 3.11+
+* Core Library: Playwright (for reliable, asynchronous UI interactions).
+* Design Pattern: Page Object Model (POM) with Fluent Interface.
+* Test Runner: Pytest.
+* Reporting: Allure.
+
+(Full technical details in the [Test Architecture](https://www.google.com/search?q=./Test-Architecture) page).
+
+---
+
+## 9. Data & Environment Strategy
+
+Environments
+* QA: Stable environment for regression and automation.
+* Staging: Pre-prod environment (mirror of Prod data) for final acceptance.
+
+Test Data Management (TDM)
+* We avoid hardcoded data.
+* Static Data: Config files for environment URLs and user roles.
+* Dynamic Data: Using Faker and API calls to generate fresh users/orders specifically for each test execution to ensure isolation.
+
+---
+
+## 10. Defect Management & Traceability
+
+All defects are tracked in the Issue Tracking System (Jira/GitHub Issues).Traceability Chain:Requirement (User Story) $\rightarrow$ Acceptance Criteria $\rightarrow$ Test Case $\rightarrow$ Automated Script $\rightarrow$ Execution Result.
+
+---
+
+## 11. Success Metrics (KPIs)
+
+We measure the "Health" of QA using the following metrics (detailed in [Metrics & Test Health](https://www.google.com/search?q=./Metrics-%26-Test-Health)):
+
+* Automation Stability: Pass rate > 95% (excluding real bugs).
+* Test Flakiness: < 1% flaky tests.
+* Execution Time: Full Regression < 30 mins (via parallelism).
+* Bug Leakage: % of bugs found in Prod vs. Lower Environments.
 
 ---
 
 ## 12. Continuous Improvement
 
-The Test Strategy is updated based on:
+This strategy is reviewed quarterly or after major architectural changes in the product. Updates are driven by:
 
-- risk changes,
-- architecture changes,
-- retrospective findings,
-- metrics trends.
+* Post-Mortem / RCA (Root Cause Analysis) meetings.
+* Changes in Business Goals.
+* Evolution of the Tech Stack.
