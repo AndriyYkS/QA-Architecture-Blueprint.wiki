@@ -79,7 +79,7 @@ We do not test everything equally. Testing depth is determined by the Risk Matri
 * R4 (Low): Rare edge cases.
 * * Strategy: Manual exploratory testing only.
 
-(Detailed mapping available in the [Risk Matrix](https://www.google.com/search?q=./Risk-Matrix) page).
+(Detailed mapping available in the [Risk Matrix](https://github.com/AndriyYkS/QA-Architecture-Blueprint/wiki/Risk-Matrix-&-Prioritization-Strategy) page).
 
 ---
 
