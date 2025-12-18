@@ -14,6 +14,7 @@
 ## Quality & Risk
 - [Quality Gates](../wiki/Quality-Gates)
 - [Risk Matrix](../wiki/Risk-Matrix)
+- [Risk Matrix & Prioritization Strategy](../wiki/Risk-Matrix-&-Prioritization-Strategy)
 - [Metrics & Test Health](../wiki/Metrics-&-Test-Health)
 
 ## Visuals & Diagrams
