@@ -1,4 +1,4 @@
-# 1. Philosophy: Why Risk-Based Testing?
+## 1. Philosophy: Why Risk-Based Testing?
 
 In any software project, resources (time, budget, infrastructure) are finite, while potential test scenarios are infinite. We cannot test everything.
 
@@ -9,7 +9,7 @@ In any software project, resources (time, budget, infrastructure) are finite, wh
 
 Core Formula: _Risk = Impact x Probability_
 
-# 2. The Risk Matrix Model
+## 2. The Risk Matrix Model
 
 We classify every feature or user story into one of four Risk Levels using the standard Probability-Impact Grid.
 
@@ -21,7 +21,7 @@ High Impact (Major feature broken, workaround exists) | 🔴 R1 (Critical) | �
 Medium Impact (Minor functional issue, UX annoyance) | 🟠 R2 (High) | 🟡 R3 (Medium) | 🟢 R4 (Low)
 Low Impact (Cosmetic, typo) | 🟡 R3 (Medium) | 🟢 R4 (Low) | 🟢 R4 (Low)
 
-# 3. Risk Definitions
+## 3. Risk Definitions
 
 To remove subjectivity, we define "Impact" and "Probability" strictly within the context of SimpleShop.
 
@@ -36,7 +36,7 @@ To remove subjectivity, we define "Impact" and "Probability" strictly within the
 * Medium: Standard CRUD operations, moderate complexity, familiar tech stack.
 * Low: Static content, simple configuration changes, stable legacy components rarely touched.
 
-# 4. Mitigation Strategy per Level
+## 4. Mitigation Strategy per Level
 
 This section defines how we treat each risk level in our Test Plan.
 
@@ -47,7 +47,7 @@ Risk Level | Testing Strategy | Automation Priority | Release Gate
 🟡 R3 (Medium) | Standard Testing. Verification of acceptance criteria. | Opportunistic. Automate if cheap/easy; otherwise Manual Regression. | Allowed. Release with known issues if documented.
 🟢 R4 (Low) | Minimal/Ad-hoc. Sanity check or Exploratory testing only. | None. ROI is too low to maintain automation here. | Allowed. Release and fix in backlog.
 
-# 5. SimpleShop Risk Assessment (Artifact)
+## 5. SimpleShop Risk Assessment (Artifact)
 
 Applying this methodology to our reference application, we have mapped the core modules as follows:
 
@@ -63,7 +63,7 @@ Wishlist | Medium | Low | 🟡 R3 | Manual testing.
 Footer / Static Pages | Low | Low | 🟢 R4 | Visual inspection only (if changed).
 
 
-# 6. Dynamic Risk Adjustment
+## 6. Dynamic Risk Adjustment
 
 Risk is not static. It changes throughout the SDLC:
 
