@@ -6,7 +6,6 @@
 
 ## Strategy & Architecture
 - [Test Strategy](../wiki/Test-Strategy)
-- [Test Architecture](../wiki/Test-Architecture)
 - [Test Architecture & Design](../wiki/Test-Architecture-&-Design)
 - [QA Process](../wiki/QA-Process-&-Workflow)
 - [Collaboration & Shift-Left](../wiki/Collaboration-&-Shift-Left)
