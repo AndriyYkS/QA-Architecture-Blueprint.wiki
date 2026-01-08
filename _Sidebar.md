@@ -20,4 +20,4 @@
 - [Architecture Diagrams](../wiki/Architecture-Diagrams)
 
 ## Reference
-- [Repository Code](https://github.com/<your-repo-path>)
+- [Repository Code](https://github.com/AndriyYkS/playwright-automation-architecture)
