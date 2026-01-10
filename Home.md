@@ -78,7 +78,7 @@ how to design QA architecture as a system, not as individual tests;
 
 how to apply risk-based, shift-left, and continuous testing principles;
 
-how to build a maintainable automation framework in C#/.NET;
+how to build a maintainable automation framework in TypeScript,Playwright;
 
 how to integrate testing into CI/CD with quality gates;
 
@@ -104,7 +104,7 @@ The code and implementation lives in the repository:
 
 Manual test design → /manual/
 
-Automation framework (C#) → /automation/src/
+Automation framework ( Playwright + TypeScript) → /automation/src/
 
 CI/CD pipelines → /ci-cd/
 
