@@ -11,7 +11,7 @@ Key Design Goals:
 
 Component | Technology | Rationale
 -- | -- | --
-Language | Python 3.11+ | Strong typing support (Type Hints), huge ecosystem, and concise syntax.
+Language | TypeScript | Strong typing support (Type Hints), huge ecosystem, and concise syntax.
 UI Engine | Playwright | Faster execution, reliable cross-browser support (Chromium, Firefox, WebKit), and better network interception than Selenium.
 Test Runner | Pytest | Powerful fixture system for setup/teardown and parallel execution (pytest-xdist).
 Reporting | Allure | Comprehensive visualization of test steps, screenshots, and logs.
